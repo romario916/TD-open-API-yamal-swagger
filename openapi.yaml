@@ -1,0 +1,117 @@
+openapi: 3.0.3
+info:
+  title: Students API
+  version: 1.0.0
+  description: Exercice FastAPI avec gestion des routes hello, welcome et students
+
+servers:
+  - url: http://127.0.0.1:8000
+
+paths:
+  /hello:
+    get:
+      summary: Dire bonjour
+      description: Retourne "Hello world"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+              example: "Hello world"
+
+  /welcome:
+    get:
+      summary: Dire bienvenue
+      description: Retourne "Welcome <name>"
+      parameters:
+        - name: name
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Nom de l'utilisateur
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+              example: "Welcome Romario"
+
+  /students:
+    post:
+      summary: Ajouter des étudiants
+      description: Ajoute une liste d'étudiants en mémoire et retourne tous les étudiants
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: "#/components/schemas/Student"
+      responses:
+        "201":
+          description: Liste complète des étudiants
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Student"
+
+    get:
+      summary: Lister les étudiants
+      description: Retourne tous les étudiants mémorisés
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Student"
+
+    put:
+      summary: Ajouter ou mettre à jour un étudiant
+      description: Si Reference existe déjà → met à jour, sinon ajoute un nouvel étudiant
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Student"
+      responses:
+        "200":
+          description: Étudiant ajouté ou mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Student"
+
+components:
+  schemas:
+    Student:
+      type: object
+      properties:
+        Reference:
+          type: string
+          example: "REF123"
+        FirstName:
+          type: string
+          example: "Alice"
+        LastName:
+          type: string
+          example: "Dupont"
+        Age:
+          type: integer
+          example: 20
+      required:
+        - Reference
+        - FirstName
+        - LastName
+        - Age
